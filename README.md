@@ -35,4 +35,4 @@ No incidents yet. Suspicious.
 
 [miladmahmoodi.dev](https://miladmahmoodi.dev) · [LinkedIn](https://www.linkedin.com/in/miladmahmoodi)
 
-<sub>The room is a single SVG, put together by [a Python script](scripts/control_room.py) on GitHub Actions. I'm a 3D render, and so is the dog. The clock follows Yerevan, and the chart follows my public pushes. If I'm asleep, I haven't pushed in a while, or it's 3 a.m.</sub>
+<sub>The room is a single SVG, put together by [a Python script](scripts/control_room.py) on GitHub Actions. I'm a 3D render, and so is the dog. The clock follows Yerevan, and the chart follows my GitHub contributions. If I'm asleep, it's the middle of the night in Yerevan.</sub>

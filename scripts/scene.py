@@ -11,7 +11,6 @@ from svg import el, path, rect, text
 
 W, H = 1200, 800
 LAYERS = Path(__file__).resolve().parent.parent / "assets" / "layers"
-IDLE_DAYS = 3
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif"
 
 # sky: top, middle, horizon
@@ -125,7 +124,7 @@ def metrics(accent):
 
 def activity(counts, accent):
     x, y = 862, 246
-    o = [text(x + 18, y + 27, "Pushes, last 14 days", 14, "#8da0cf")]
+    o = [text(x + 18, y + 27, "Contributions, 14 days", 14, "#8da0cf")]
     if counts is None:
         o.append(text(x + 18, y + 92, "waiting for GitHub", 15, "#b4c2e6"))
     else:
@@ -180,8 +179,8 @@ CSS = f"""text{{font-family:{SANS}}}
 
 
 def scene(now, counts, broken=None):
-    idle = counts is not None and sum(counts[-IDLE_DAYS:]) == 0
-    mood = "panic" if broken else "asleep" if idle or 1 <= now.hour < 8 else "awake"
+    # Asleep only from 01:00 to 07:59 Yerevan time. An incident wakes him up.
+    mood = "panic" if broken else "asleep" if 1 <= now.hour < 8 else "awake"
     when = period(now.hour)
     sky = SKIES[when]
     light = "night" if when == "night" else "day" if when == "day" or mood != "awake" else "warm"

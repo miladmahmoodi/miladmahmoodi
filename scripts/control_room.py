@@ -60,30 +60,48 @@ def save_state(state):
     STATE.write_text(json.dumps(state, indent=2) + "\n")
 
 
-def pushes_per_day(days=14):
-    """Public pushes per day, oldest first. None when GitHub can't be reached."""
-    owner = REPO.split("/")[0]
+CONTRIBUTIONS = """
+query($login: String!, $from: DateTime!, $to: DateTime!) {
+  user(login: $login) {
+    contributionsCollection(from: $from, to: $to) {
+      contributionCalendar { weeks { contributionDays { date contributionCount } } }
+    }
+  }
+}"""
+
+
+def contributions_per_day(days=14):
+    """Contributions per day for the last `days` calendar days, oldest first.
+
+    Days come from GitHub's contribution calendar as-is. None when GitHub can't be reached,
+    so the panel says "waiting for GitHub" instead of showing a false zero.
+    """
+    token = os.environ.get("GH_TOKEN")
+    if not token:
+        print("contributions unavailable: GH_TOKEN is not set", file=sys.stderr)
+        return None
+    now = datetime.now(timezone.utc)
+    variables = {"login": REPO.split("/")[0],
+                 "from": (now - timedelta(days=days + 1)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                 "to": now.strftime("%Y-%m-%dT%H:%M:%SZ")}
     req = urllib.request.Request(
-        f"https://api.github.com/users/{owner}/events/public?per_page=100",
-        headers={"Accept": "application/vnd.github+json", "User-Agent": "control-room"})
-    if os.environ.get("GH_TOKEN"):
-        req.add_header("Authorization", "Bearer " + os.environ["GH_TOKEN"])
+        "https://api.github.com/graphql",
+        data=json.dumps({"query": CONTRIBUTIONS, "variables": variables}).encode(),
+        headers={"Authorization": "Bearer " + token, "Content-Type": "application/json",
+                 "User-Agent": "control-room"})
     try:
         with urllib.request.urlopen(req, timeout=15) as r:
-            events = json.load(r)
+            reply = json.load(r)
+        if reply.get("errors"):
+            raise RuntimeError("; ".join(e.get("message", "unknown error") for e in reply["errors"]))
+        weeks = reply["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+        found = {d["date"]: d["contributionCount"] for w in weeks for d in w["contributionDays"]}
     except Exception as exc:
-        print(f"activity unavailable: {exc}", file=sys.stderr)
+        print(f"contributions unavailable: {exc}", file=sys.stderr)
         return None
-    today = datetime.now(TZ).date()
-    counts = [0] * days
-    for e in events:
-        if e.get("type") != "PushEvent":
-            continue
-        day = datetime.fromisoformat(e["created_at"].replace("Z", "+00:00")).astimezone(TZ).date()
-        age = (today - day).days
-        if 0 <= age < days:
-            counts[days - 1 - age] += 1
-    return counts
+    # The calendar's own last day ends the window, so its dates are never shifted between zones.
+    end = max(datetime.fromisoformat(d).date() for d in found) if found else now.date()
+    return [found.get((end - timedelta(days=days - 1 - i)).isoformat(), 0) for i in range(days)]
 
 
 # ---------- readme ----------
@@ -113,7 +131,7 @@ def write_readme(state):
 
 def draw(state, broken=None):
     ASSETS.mkdir(exist_ok=True)
-    (ASSETS / "room.svg").write_text(scene(datetime.now(TZ), pushes_per_day(), broken))
+    (ASSETS / "room.svg").write_text(scene(datetime.now(TZ), contributions_per_day(), broken))
     for title, c in CHAOS.items():
         (ASSETS / f"{title.replace(' ', '-')}.svg").write_text(button(c["button"]))
     write_readme(state)
