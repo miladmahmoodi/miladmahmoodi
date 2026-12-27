@@ -14,3 +14,10 @@ Thumbs.db
 # Built binaries
 forge
 profilegen
+
+# Python
+__pycache__/
+
+# Blender working files
+render/out/
+render/*.blend

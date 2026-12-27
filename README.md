@@ -1,117 +1,38 @@
-<!-- Last built: Sun Jul 12 2026 17:34:05 UTC -->
+<img src="assets/room.svg" width="100%" alt="Milad Mahmoodi, software engineer. An illustrated control room in Yerevan: Milad at his desk facing live system screens, a golden retriever beside him, and Mount Ararat through the window.">
 
-<div align="center">
-  <img src="themes/terminal/assets/header.svg" width="100%" alt="Milad Mahmoodi" />
-</div>
+I build distributed systems in Python, and I've been the one keeping them up too.
 
-<br>
+## Break my production
 
-```
-miladmahmoodi@github:~$ help
+Pick a failure, submit the issue it opens, then refresh this page in a minute or so. The room goes red, recovers, and you get a postmortem.
 
-  about      →  about me
-  stack      →  tools & technologies
-  projects   →  open source work
-  timeline   →  career timeline
-  contact    →  how to reach me
-  secret     →  run and see
+<!-- buttons:start -->
+<a href="https://github.com/miladmahmoodi/miladmahmoodi/issues/new?title=chaos%3A+kill+redis&body=Just+press+the+green+button.+The+control+room+does+the+rest."><img src="assets/kill-redis.svg" alt="Kill Redis" height="44"></a>
+<a href="https://github.com/miladmahmoodi/miladmahmoodi/issues/new?title=chaos%3A+flood+kafka&body=Just+press+the+green+button.+The+control+room+does+the+rest."><img src="assets/flood-kafka.svg" alt="Flood Kafka" height="44"></a>
+<a href="https://github.com/miladmahmoodi/miladmahmoodi/issues/new?title=chaos%3A+delete+pod&body=Just+press+the+green+button.+The+control+room+does+the+rest."><img src="assets/delete-pod.svg" alt="Delete a Pod" height="44"></a>
+<!-- buttons:end -->
 
-miladmahmoodi@github:~$ _
-```
+### Incident log
 
-<br>
+<!-- log:start -->
+No incidents yet. Suspicious.
+<!-- log:end -->
 
-```
-miladmahmoodi@github:~$ about
+## What I've done
 
-  name      Milad Mahmoodi
-  role      Backend Software Engineer
-  location  Tehran, Iran
-  web       https://github.com/miladmahmoodi
+- **Ad platform at Smartech:** architected 6 microservices for systems serving 5M+ ad impressions a day, and used AI workflows to cut campaign creation from 45 minutes to 4.
+- **Reliability at Smartech:** looked after 25+ microservices for 8+ teams, and took Kubernetes validation in CI from 10 minutes to 4.
+- **Invex crypto exchange:** worked on core trading services for 150K+ users, and built reconciliation for 100K+ transactions a day.
+- **Open source:** contributor to [ArchiPy](https://github.com/SyntaxArc/Archipy), a Python framework for Clean Architecture and DDD.
 
-  Backend Software Engineer focused on Python, distributed systems, and building production-ready backend services. Currently working on AdTech platforms and maintaining ArchiPy, an open-source framework for clean backend architecture.
+## What I work with
 
+**Backend:** Python, FastAPI, gRPC, GraphQL<br>
+**Distributed systems:** Kafka, Temporal<br>
+**Data:** PostgreSQL, ScyllaDB, Redis, Elasticsearch, StarRocks<br>
+**Infrastructure:** Kubernetes, AWS, Terraform, Argo CD<br>
+**Observability:** Prometheus, Grafana, Kibana
 
-miladmahmoodi@github:~$ _
-```
+[miladmahmoodi.dev](https://miladmahmoodi.dev) · [LinkedIn](https://www.linkedin.com/in/miladmahmoodi)
 
-
-[![github](https://img.shields.io/badge/github-miladmahmoodi-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/miladmahmoodi)&nbsp;
-[![linkedin](https://img.shields.io/badge/linkedin-milad-mahmoodi-181717?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/milad-mahmoodi)&nbsp;
-
-
-
-<br>
-
-```
-miladmahmoodi@github:~$ stack
-
-  Languages            Python · SQL
-  Backend              FastAPI · REST APIs · gRPC · Pydantic
-  Distributed Systems  Apache Kafka · Microservices · Event-Driven Architecture · Temporal
-  Databases            PostgreSQL · Redis · ScyllaDB · Elasticsearch · StarRocks
-  Infrastructure       Docker · Kubernetes · Linux · Grafana · Git
-
-miladmahmoodi@github:~$ _
-```
-
-
-<br>
-
-```
-miladmahmoodi@github:~$ projects
-
-  ArchiPy  (Python)
-  Open-source Python framework focused on clean architecture, modular backend applications, and maintainable software design.
-  → https://github.com/miladmahmoodi/ArchiPy
-
-miladmahmoodi@github:~$ _
-```
-
-
-<br>
-
-```
-miladmahmoodi@github:~$ timeline
-
-2025  →  Backend Engineer @ Smartech
-        Building distributed backend services for AdTech platforms using Python, Kafka, gRPC, Kubernetes, and PostgreSQL.
-2024  →  Backend Engineer @ Invex
-        Developed backend services and ETL pipelines for a cryptocurrency exchange.
-2023  →  Joined my first professional engineering team
-        Started working on production systems after completing my internship.
-2023  →  Backend Developer @ Narvan
-        Built backend services for startup products using Python.
-2022  →  Started my backend journey
-        Learned Python, Linux, Git, databases, and software engineering fundamentals.
-
-miladmahmoodi@github:~$ _
-```
-
-
-<br>
-
-<details>
-<summary><code>secret</code></summary>
-
-<br>
-
-```
-miladmahmoodi@github:~$ sudo rm -rf bugs/
-Permission denied.
-
-miladmahmoodi@github:~$ vim --exit
-Still trying...
-
-miladmahmoodi@github:~$ git push origin friday
-⚠  Warning: Deploying on Friday is a federal offense.
-   Proceeding anyway because you clearly enjoy pain.
-
-miladmahmoodi@github:~$ kubectl delete pod production
-Are you absolutely sure? [yes/ABSOLUTELY NOT]: _
-
-miladmahmoodi@github:~$ _
-```
-
-</details>
-
+<sub>The room is a single SVG, put together by [a Python script](scripts/control_room.py) on GitHub Actions. I'm a 3D render, and so is the dog. The clock follows Yerevan, and the chart follows my public pushes. If I'm asleep, I haven't pushed in a while, or it's 3 a.m.</sub>
