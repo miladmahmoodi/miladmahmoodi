@@ -1,4 +1,10 @@
 {
-  "total": 0,
-  "log": []
+  "total": 1,
+  "log": [
+    {
+      "user": "miladmahmoodi",
+      "what": "killed Redis",
+      "took": "1m 0s"
+    }
+  ]
 }

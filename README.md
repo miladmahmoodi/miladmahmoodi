@@ -15,7 +15,11 @@ Pick a failure, submit the issue it opens, then refresh this page in a minute or
 ### Incident log
 
 <!-- log:start -->
-No incidents yet. Suspicious.
+| Who | What they did | Recovered in |
+|---|---|---|
+| [@miladmahmoodi](https://github.com/miladmahmoodi) | killed Redis | 1m 0s |
+
+1 incident so far. All recovered.
 <!-- log:end -->
 
 ## What I've done
