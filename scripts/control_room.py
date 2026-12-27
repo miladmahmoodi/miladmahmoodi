@@ -24,7 +24,7 @@ STATE = ROOT / "state.json"
 README = ROOT / "README.md"
 ASSETS = ROOT / "assets"
 TZ = ZoneInfo("Asia/Yerevan")
-REPO = os.environ.get("GITHUB_REPOSITORY", "YOUR_USERNAME/YOUR_USERNAME")
+REPO = os.environ.get("GITHUB_REPOSITORY", "miladmahmoodi/miladmahmoodi")
 OUTAGE_SECONDS = int(os.environ.get("OUTAGE_SECONDS", "45"))
 MAX_PER_RUN = 10
 
